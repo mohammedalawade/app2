@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الوسائط الاحترافي</title>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #e0e7ff;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-media {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .card-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .audio-wrapper {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        audio {
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid #334155;
+            margin-top: 3rem;
+        }
+
+        /* تحسينات للشاشات الصغيرة */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .media-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>معرض الإبداع الرقمي</h1>
+        <p>تصميم متجاوب، أنيق، وعصري باستخدام HTML و CSS فقط</p>
+    </header>
+
+    <div class="container">
+        <div class="media-grid">
+            
+            <!-- بطاقة الصورة -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&auto=format&fit=crop&q=60" alt="تطوير الويب" class="card-media">
+                <div class="card-content">
+                    <h3>فن البرمجة</h3>
+                    <p>صورة تعبر عن جمال وتنظيم الأكواد البرمجية في بيئة عمل حديثة وملهمة.</p>
+                </div>
+            </article>
+
+            <!-- بطاقة الفيديو -->
+            <article class="card">
+                <video controls class="card-media" poster="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&auto=format&fit=crop&q=60">
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+                <div class="card-content">
+                    <h3>مقطع مرئي</h3>
+                    <p>نموذج لتشغيل الفيديو بشكل متجاوب مع الحفاظ على أبعاده باستخدام object-fit.</p>
+                </div>
+            </article>
+
+            <!-- بطاقة الصوت -->
+            <article class="card">
+                <div class="card-media" style="background: linear-gradient(45deg, #6366f1, #a855f7); display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                    🎵
+                </div>
+                <div class="audio-wrapper">
+                    <h3>مقطع صوتي</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">استمع إلى هذا المقطع الهادئ بتصميم مشغل مدمج وأنيق.</p>
+                    <audio controls>
+                        <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+                        متصفحك لا يدعم تشغيل الصوت.
+                    </audio>
+                </div>
+            </article>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>تم التصميم والتطوير بكل شغف &copy; 2026</p>
+    </footer>
+
+</body>
+</html>
